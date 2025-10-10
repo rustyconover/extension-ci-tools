@@ -436,6 +436,11 @@ jobs:
         run: |
           docker run --env-file=docker_env.txt -v `pwd`:/duckdb_build_dir -v `pwd`/ccache_dir:/ccache_dir duckdb/${{ matrix.duckdb_arch }} ccache --max-size 2 -z -d /ccache_dir
 
+      - name: Dump ccache config file
+        shell: bash
+        run: |
+          cat /ccache_dir/ccache.conf
+
       - name: Dump ccache config
         shell: bash
         run: |
