@@ -434,7 +434,7 @@ jobs:
       - name: Configure ccache max size
         shell: bash
         run: |
-          docker run --env-file=docker_env.txt -v `pwd`:/duckdb_build_dir -v `pwd`/ccache_dir:/ccache_dir duckdb/${{ matrix.duckdb_arch }} ccache -M 2GB -o inode_cache=false
+          docker run --env-file=docker_env.txt -v `pwd`:/duckdb_build_dir -v `pwd`/ccache_dir:/ccache_dir duckdb/${{ matrix.duckdb_arch }} ccache -M 2GB
 
       - name: Dump ccache config
         shell: bash
